@@ -77,10 +77,12 @@ print(f"Mean Absolute Error: {mae:.2f}")
 print(f"Mean Squared Error: {mse:.2f}")
 print(f"R-squared Value: {r2:.2f}")
 
-plt.scatter(Y_test,y_pred)
-plt.xlabel("parameters")
-plt.ylabel("Salary")
-plt.plot([y.min(), y.max()], [y.min(), y.max()], 'r--')  
+plt.scatter(Y_test, y_pred)
+plt.xlabel("Actual Salary")
+plt.ylabel("Predicted Salary")
+plt.plot([y.min(), y.max()], [y.min(), y.max()], 'r--')  # Line y=x for reference
+plt.title("Actual vs Predicted Salary")
+plt.show()  
 joblib.dump(model,"Salary_prediction.joblib")
 load_model=joblib.load("Salary_prediction.joblib")
 def predict_salary(candidate_dict):
